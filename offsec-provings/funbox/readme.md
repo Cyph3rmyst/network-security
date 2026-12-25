@@ -1,4 +1,4 @@
- Funbox-rookie
+# Funbox-rookie
 
 **Platform:** Offensive-Security Proving Grounds
 **Date:** Fri Dec 25 14:23:47 UTC 2026
@@ -7,9 +7,9 @@
 
 Scanning with nmap for open ports and the services running:
 
-**command:** 
+**command:**
 ```nmap -sV -sC {ip}```
-[img](img1.png)
+![img](img1.png)
 
 We find  open ports:
 - 21 - File Transfer Protocol (ftp)
@@ -18,13 +18,13 @@ We find  open ports:
 ## FTP enumeration
 Ftp anonymous login is allowed,what can we find?
 
-[img](img2.png)
+![img](img2.png)
 
 And we have some zip files in the curent folder.
 **Objective:**
 Obtain those zip files and try to crack them and see what we can find.
 
-[img](img7.png)
+![img](img7.png)
 
 
 Obtaining the file we crack them with a python script [python]
@@ -32,11 +32,11 @@ Obtaining the file we crack them with a python script [python]
 
 We crack the hashes with ```john```:
 
-**command:** 
+**command:**
 ```john allhashes.txt```
 
 
-## Findings 
+## Findings
 
 In tom.zip we get the password: **iubire** which unzips *tom.zip* and we get an ssh key:
 **id_rsa** -- an RSA private key
@@ -47,7 +47,7 @@ We use the key obtained to login as tom:
 **Command:**
 ``` ssh -i id_rsa tom@{ip} ```
 
-[img](img3.png)
+![img](img3.png)
 
 In the home folder we find a file named ```local.txt``` which is the first flag:
 
@@ -57,9 +57,9 @@ In the home folder we find a file named ```local.txt``` which is the first flag:
 
 To elevate our privileges we use the .mysql_history where we find tom's password:
 
-[img](img8.png)
+![img](img8.png)
 
-[img](img5.png)
+![img](img5.png)
 
 The account has root access.
 
@@ -69,5 +69,5 @@ With that we now have full access to the system and can act on objectives.
 
 Finding the root flag:
 
-[img](img6.png)
+![img](img6.png)
 
