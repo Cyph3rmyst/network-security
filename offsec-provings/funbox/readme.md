@@ -51,7 +51,7 @@ We use the key obtained to login as tom:
 
 In the home folder we find a file named ```local.txt``` which is the first flag:
 
-[img](img4.png)
+![img](img4.png)
 
 ## privilege escalation
 
